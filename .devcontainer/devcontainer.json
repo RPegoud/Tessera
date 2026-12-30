@@ -7,7 +7,10 @@
   "workspaceFolder": "/workspace",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   // gloo multiprocess tests pass tensors through /dev/shm; Docker's 64 MB default is too small.
-  "runArgs": ["--shm-size=8g", "--init"],
+  "runArgs": [
+    "--shm-size=8g",
+    "--init"
+  ],
   // Share the host HF cache so the Qwen3 checkpoint is downloaded once.
   "initializeCommand": "mkdir -p \"$HOME/.cache/huggingface\"",
   "mounts": [
@@ -20,7 +23,9 @@
         "ms-python.python",
         "ms-python.vscode-pylance",
         "charliermarsh.ruff",
-        "Anthropic.claude-code"
+        "Anthropic.claude-code",
+        "mistralai.mistral-vibe-code",
+        "albert.TabOut"
       ],
       "settings": {
         "python.defaultInterpreterPath": "/opt/venv/bin/python",
@@ -30,5 +35,8 @@
         }
       }
     }
+  },
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
   }
 }

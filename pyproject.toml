@@ -11,6 +11,7 @@ dependencies = [
     "huggingface-hub>=0.30",
     "numpy>=2.0",
     "pyyaml>=6.0",
+    "einops>=0.8.2",
 ]
 
 [project.optional-dependencies]
@@ -49,7 +50,9 @@ environments = [
 [tool.uv.sources]
 torch = [
     { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux'" },
-    { index = "pytorch-cu132", extra = "cu132" },
+    # Linux-only: the cu132 index has no macOS wheels, and uv locks every `environments` entry,
+    # so (darwin, cu132) must fall back to PyPI or resolution fails.
+    { index = "pytorch-cu132", extra = "cu132", marker = "sys_platform == 'linux'" },
 ]
 
 [[tool.uv.index]]

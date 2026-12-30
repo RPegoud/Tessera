@@ -1,5 +1,3 @@
-# CLAUDE.md
-
 ## What this project is
 
 A small but real RL post-training system, built from scratch to learn multi-GPU training and GPU kernels in depth.
@@ -11,7 +9,7 @@ GRPO on a pretrained sub-1B checkpoint, with rollouts and training on separate G
 - **Kernels**: fused logprob / entropy / KL over large vocabularies; later a Hopper GEMM in CuTe DSL for the TP layers.
 - **Research question**: how much policy lag (rollouts from stale weights) GRPO tolerates, and whether importance correction fixes it.
 
-The owner (Ryan) is using this to learn. **Your job is mostly to review and give hints. Don't implement the core yourself.**
+The owner (Ryan) is using this to learn. **Your job is mostly to review and give hints. Don't implement the core yourself.** Your task is to help the owner improve his engineering practices, knowledge and technical skills.
 
 ## Rules of engagement
 
